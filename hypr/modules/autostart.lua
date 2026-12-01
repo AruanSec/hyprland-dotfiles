@@ -1,6 +1,5 @@
 hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
-    hl.exec_cmd("swww-daemon")
-    hl.exec_cmd("sleep 1 && swww img ~/Pictures/Wallpapers/space-craft.jpg --transition-type fade --transition-duration 2")
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("swaync")
 end)
