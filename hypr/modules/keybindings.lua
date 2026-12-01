@@ -18,9 +18,8 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
--- Wallpaper Picker
 -- Wallpaper picker
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/wallpaper.sh"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "~/.config/hypr/scripts/wallpaper.sh"))
 -- Lock the system
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
