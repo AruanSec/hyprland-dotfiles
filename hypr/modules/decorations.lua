@@ -1,4 +1,3 @@
-
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -9,10 +8,10 @@ hl.config({
         gaps_in  = 8,
         gaps_out = 20,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)"} },
+            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
             inactive_border = "rgba(595959aa)",
         },
 
@@ -21,11 +20,13 @@ hl.config({
 
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
+
+        layout = "dwindle",
     },
 
     decoration = {
-        rounding       = 20,
-        rounding_power = 7,
+        rounding       = 10,
+        rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -33,15 +34,15 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 20,
+            range        = 4,
             render_power = 3,
-            color        = 0xee121212,
+            color        = "0xee121212",
         },
 
         blur = {
             enabled   = true,
-            size      = 20,
-            passes    = 3,
+            size      = 3,
+            passes    = 1,
             vibrancy  = 0.1696,
         },
     },
