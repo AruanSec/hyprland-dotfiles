@@ -1,0 +1,5 @@
+hl.on("hyprland.start", function ()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("awww-daemons")
+    hl.exec_cmd("swaync")
+end)
