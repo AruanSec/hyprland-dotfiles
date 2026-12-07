@@ -4,6 +4,7 @@
 local terminal = "kitty"
 local fileManager = "thunar"
 local menu = "wofi --show drun"
+local browser = "firefox"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -17,7 +18,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
-
+hl.bind(mainMod .. "+ B", hl.dsp.exec_cmd(browser)) -- spawn browser
 -- Wallpaper picker
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "~/.config/hypr/scripts/wallpaper.sh"))
 -- Lock the system

@@ -1,0 +1,10 @@
+@define-color bg     #1e1e2e;
+@define-color fg     #cdd6f4;
+@define-color accent #89b4fa;
+
+.control-center { background: alpha(@bg, 0.9); border-radius: 12px; }
+.notification-row .notification {
+    background: @bg;
+    color: @fg;
+    border: 1px solid @accent;
+}
