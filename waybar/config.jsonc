@@ -1,70 +1,90 @@
+//-*- mode: jsonc -*-
 {
-    "layer": "top",
-    "position": "top",
-    "height": 34,
-    "spacing": 6,
+    "layer": "top", 
+    "position": "top", 
+    "height": 30, 
+    "spacing": 4, 
 
-    "modules-left":   ["hyprland/workspaces"],
-    "modules-center": ["clock"],
-    "modules-right":  ["custom/notification", "cpu", "memory", "battery"],
+    // Choose the order of the modules
+    "modules-left": [
+        "ext/workspaces",
+        "custom/sep",
+        "ext/window",
+        "custom/sep"
+    ],
+    "modules-center": [
+    ],
 
-    "hyprland/workspaces": {
-        "format": "{id}",
-        "on-click": "activate",
-        "all-outputs": false,
+    "modules-right": [
+        "custom/sep",
+        "network",
+        "custom/sep",
+        "cpu",
+        "custom/sep",
+        "memory",
+        "custom/sep",
+        "disk",
+        "custom/sep",
+        "clock",
+        "custom/sep",
+        "tray"
+    ],
+
+    // Modules configuration
+    "ext/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
         "persistent-workspaces": {
-            "*": 5
+            "*" : 9
         }
     },
-
+    "ext/window" : {
+        "max-length": 40,
+        "seperate-outputs": false
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
     "clock": {
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%A, %B %d, %Y}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+        "format-alt": "{:%Y-%m-%d}"
     },
-
-    "custom/notification": {
-        "tooltip": false,
-        "format": "{icon}",
-        "format-icons": {
-            "notification": "<span foreground='#f38ba8'><sup></sup></span>",
-            "none": "",
-            "dnd-notification": "<span foreground='#f38ba8'><sup></sup></span>",
-            "dnd-none": "",
-            "inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span foreground='#f38ba8'><sup></sup></span>",
-            "dnd-inhibited-none": ""
-        },
-        "return-type": "json",
-        "exec-if": "which swaync-client",
-        "exec": "swaync-client -swb",
-        "on-click": "swaync-client -t -sw",
-        "on-click-right": "swaync-client -d -sw",
-        "escape": true
-    },
-
     "cpu": {
-        "interval": 2,
-        "format": "  {usage}%",
-        "tooltip": true
+        "format": "CPU: {usage}%",
+        "tooltip": false
     },
-
     "memory": {
-        "interval": 5,
-        "format": "  {percentage}%",
-        "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB"
+        "format": "Mem: {used}GiB"
     },
-
+    "disk": {
+        "interval": 60,
+        "path": "/",
+        "format": "Disk: {free}"
+    },
     "battery": {
-        "interval": 30,
         "states": {
+            "good": 95,
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
-        "format-icons": ["", "", "", "", ""]
+        "format": "Bat: {capacity}% {icon} {time}",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "Bat {capacity}%",
+        "format-time": "{H}:{M}",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "network": {
+        "format": "Online",
+        "format-disconnected": "Disconnected ⚠"
+    },
+    "custom/sep": {
+        "format" : "|",
+        "interval" : 0
     }
 }

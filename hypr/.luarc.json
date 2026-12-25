@@ -1,0 +1,10 @@
+{
+  "workspace": {
+    "library": [
+      "/home/oronsw/.config/hypr"
+    ]
+  },
+  "diagnostics": {
+    "globals": ["hl"]
+  }
+}

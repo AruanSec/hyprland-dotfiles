@@ -3,7 +3,7 @@
 ---------------------
 local terminal = "kitty"
 local fileManager = "thunar"
-local menu = "wofi --show drun"
+local menu = "rofi -show drun"
 local browser = "firefox"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
